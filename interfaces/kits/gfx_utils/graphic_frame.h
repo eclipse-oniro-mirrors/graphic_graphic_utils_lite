@@ -49,6 +49,9 @@ enum GraphicFrameFormat {
     GRAPHIC_FRAME_FORMAT_NV21,
     GRAPHIC_FRAME_FORMAT_JPEG,
     GRAPHIC_FRAME_FORMAT_H264,
+    GRAPHIC_FRAME_FORMAT_AYUV420SP,
+    GRAPHIC_FRAME_FORMAT_ARGB8888,
+    GRAPHIC_FRAME_FORMAT_MAX,
 };
 
 /**
@@ -60,7 +63,7 @@ enum GraphicFrameFormat {
  * @since 26.1.0
  * @version 26.1.0
  */
-struct GraphicFrameChunk {
+typedef struct GraphicFrameChunk {
     /** Virtual address of the segment. */
     void* virAddr;
     /** Physical address of the segment (driver allocated). */
@@ -69,7 +72,7 @@ struct GraphicFrameChunk {
     uint32_t size;
     /** Stride of the segment in bytes. */
     uint32_t stride;
-};
+} GraphicFrameChunk;
 
 /**
  * @brief Maximum number of segments per frame.
@@ -85,7 +88,7 @@ struct GraphicFrameChunk {
  * @since 26.1.0
  * @version 26.1.0
  */
-struct GraphicFrame {
+typedef struct GraphicFrame {
     /** Frame format (GraphicFrameFormat value). */
     enum GraphicFrameFormat format;
     /** Frame width in pixels. */
@@ -104,7 +107,7 @@ struct GraphicFrame {
     uint32_t reserved2[4];
     /** Data segments. */
     struct GraphicFrameChunk chunks[GRAPHIC_FRAME_MAX_CHUNK_NUM];
-};
+} GraphicFrame;
 
 /**
  * @brief Releases the memory a frame describes.
