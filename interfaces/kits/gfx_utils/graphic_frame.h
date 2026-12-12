@@ -103,6 +103,8 @@ typedef struct GraphicFrame {
     void* context;
     /** Driver buffer handle (pool index/id), passed back on release. */
     uint32_t drvHandle;
+    /** Driver buffer PresentationTimeStamp */
+    uint64_t pts;
     /** Reserved for future extension, must be zero. */
     uint32_t reserved2[4];
     /** Data segments. */
