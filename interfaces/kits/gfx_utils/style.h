@@ -246,7 +246,7 @@ public:
      */
     Style(const Style& other)
         : bgColor_(other.bgColor_),
-          bgGradientColor_(other.bgGradientColor_),
+          gradientColor_(other.gradientColor_),
           enableGradient_(other.enableGradient_),
           enableRadialGradient_(other.enableRadialGradient_),
           enableLetterGradient_(other.enableLetterGradient_),
@@ -297,7 +297,7 @@ public:
         GradientInfo* ownGradient = gradientInfo_; /* keep ours */
         gradientInfo_ = nullptr;                   /* avoid clobbering while copying */
         bgColor_ = other.bgColor_;
-        bgGradientColor_ = other.bgGradientColor_;
+        gradientColor_ = other.gradientColor_;
         enableGradient_ = other.enableGradient_;
         enableRadialGradient_ = other.enableRadialGradient_;
         enableLetterGradient_ = other.enableLetterGradient_;
