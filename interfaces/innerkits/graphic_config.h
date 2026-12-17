@@ -301,8 +301,8 @@ namespace OHOS {
  * @brief Decode images to RGB565 (no alpha) or ARGB4444 (with alpha) instead of ARGB8888,
  *        to reduce image memory by half. Disabled by default, enable it in product config.
  */
-#ifndef ENABLE_IMAGE_RGB565_MODE
-#define ENABLE_IMAGE_RGB565_MODE          0
+#ifndef ENABLE_IMAGE_RGB565_OR_ARGB4444
+#define ENABLE_IMAGE_RGB565_OR_ARGB4444          0
 #endif
 
 #ifndef ENABLE_ROTATE_INPUT
