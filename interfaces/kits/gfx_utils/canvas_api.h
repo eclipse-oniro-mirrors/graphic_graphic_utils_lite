@@ -480,11 +480,10 @@ typedef enum OH_Canvas_CallbackType {
  *      it will break callback delivery. The function signature must match the following:
  *      A signature mismatch will result in undefined behavior.
  *     - Callback function signature:
- *
- *      int32_t HandleCanvasEvent(uint32_t callbackType,
- *                                   uint32_t eventType,
- *                                   uint8_t *buffer,
- *                                   uint32_t bufferLen);
+ *          int32_t HandleCanvasEvent(uint32_t callbackType,
+ *                                    uint32_t eventType,
+ *                                    uint8_t *buffer,
+ *                                    uint32_t bufferLen);
  *     - Callback type parameter (**callbackType**): The value must be **OH_CANVAS_CALLBACK_TICK_EVENT**,
  *        **OH_CANVAS_CALLBACK_TOUCH**, or **OH_CANVAS_CALLBACK_ROTATE**. Other values are undefined.
  *     - Event type parameter (**eventType**):
@@ -1259,7 +1258,7 @@ OH_Canvas_ErrorCode OH_Canvas_FreeImageData(uint32_t canvas, OH_Canvas_ImageInfo
 OH_Canvas_ImageInfo *OH_Canvas_GetImageData(uint32_t canvas, OH_Canvas_Rect srcRect);
 
 /**
- * @brief Places the image data at the specified canvas coordinates and renders the canvas.
+ * @brief Draws the image data at the specified canvas coordinates and renders the canvas.
  *
  * The coordinate origin is located at the upper left corner of the canvas, the positive X axis points rightward, and
  * the positive Y axis points downward.
@@ -1278,7 +1277,7 @@ OH_Canvas_ImageInfo *OH_Canvas_GetImageData(uint32_t canvas, OH_Canvas_Rect srcR
 OH_Canvas_ErrorCode OH_Canvas_PutImageData(uint32_t canvas, const OH_Canvas_ImageInfo *image, int16_t dx, int16_t dy);
 
 /**
- * @brief Places the data of a specified area in the image at the specified canvas coordinates and renders the canvas.
+ * @brief Draws the data of a specified area in the image at the specified canvas coordinates and renders the canvas.
  *
  * The coordinate origin is located at the upper left corner of the canvas, the positive X axis points rightward, and
  * the positive Y axis points downward.
